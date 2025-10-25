@@ -1,0 +1,28 @@
+import os
+from pathlib import Path
+
+import environ
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Initialize environment manager
+env = environ.Env()
+
+# Try to find .env file in multiple possible locations
+env_path = os.path.join(BASE_DIR, '.env')
+
+# DJANGO CORE SETTINGS
+SECRET_KEY = env('SECRET_KEY', default='unsafe-secret-key')
+DEBUG = env.bool('DEBUG', default=False)
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '127.0.0.1'])
+
+# DATABASE SETTINGS
+DB_NAME = env('DB_NAME', default='myproject')
+DB_USER = env('DB_USER', default='myuser')
+DB_PASSWORD = env('DB_PASSWORD', default='mypassword')
+DB_HOST = env('DB_HOST', default='127.0.0.1')
+DB_PORT = env('DB_PORT', default='5432')
+
+# telegram bot
+TELEGRAM_BOT_TOKEN = '8074671072:AAHCRODPVcI6NX-ZGpLpVOfcibZR2n2paCY'
+TELEGRAM_CHANNEL_ID = '-1003178148665'
